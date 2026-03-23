@@ -1,0 +1,145 @@
+{
+  "name": "crew-ai-studio",
+  "displayName": "Crew AI Studio",
+  "description": "MTA migration and refine with AI — connects to Crew AI backend",
+  "version": "0.1.0",
+  "publisher": "redhat",
+  "license": "Apache-2.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "main": "./out/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "categories": [
+    "Machine Learning",
+    "Other"
+  ],
+  "keywords": [
+    "migration",
+    "MTA",
+    "refine",
+    "AI"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "crew-ai.openChat",
+        "title": "Open CrewAI Chat",
+        "category": "Crew AI"
+      },
+      {
+        "command": "crew-ai.openChatPanel",
+        "title": "Crew AI: Open Chat Panel (legacy)",
+        "category": "Crew AI"
+      },
+      {
+        "command": "crew-ai.showPanel",
+        "title": "Crew AI: Show Panel",
+        "category": "Crew AI"
+      },
+      {
+        "command": "crew-ai.startMigration",
+        "title": "Crew AI: Start Migration",
+        "category": "Crew AI"
+      },
+      {
+        "command": "crew-ai.refineFile",
+        "title": "Crew AI: Refine with AI...",
+        "category": "Crew AI"
+      },
+      {
+        "command": "crew-ai.refineProject",
+        "title": "Crew AI: Refine Project",
+        "category": "Crew AI"
+      },
+      {
+        "command": "crew-ai.newProject",
+        "title": "Crew AI: New Build Project",
+        "category": "Crew AI"
+      },
+      {
+        "command": "crew-ai.refreshJobs",
+        "title": "Refresh Jobs",
+        "category": "Crew AI"
+      },
+      {
+        "command": "crew-ai.refreshMigration",
+        "title": "Refresh Migration",
+        "category": "Crew AI"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "crew-ai",
+          "title": "Crew AI",
+          "icon": "media/icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "crew-ai": [
+        {
+          "id": "crew-ai.jobs",
+          "name": "Jobs"
+        },
+        {
+          "id": "crew-ai.migration",
+          "name": "Migration"
+        }
+      ]
+    },
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "crew-ai.refineFile",
+          "group": "crew-ai",
+          "when": "explorerResourceIsFolder != true"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "crew-ai.refreshJobs",
+          "when": "view == crew-ai.jobs",
+          "group": "navigation"
+        },
+        {
+          "command": "crew-ai.refreshMigration",
+          "when": "view == crew-ai.migration",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Crew AI Studio",
+      "properties": {
+        "crew-ai.backendUrl": {
+          "type": "string",
+          "default": "http://localhost:8080",
+          "description": "URL of the Crew AI backend (Flask API)"
+        },
+        "crew-ai.autoDetectChe": {
+          "type": "boolean",
+          "default": true,
+          "description": "Auto-detect backend URL in Che/DevSpaces"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "compile": "tsc -p .",
+    "watch": "tsc -p . -w",
+    "lint": "eslint src --ext .ts",
+    "build-and-sync": "./scripts/build-and-sync.sh"
+  },
+  "devDependencies": {
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "typescript": "^5.3.0"
+  },
+  "dependencies": {
+    "axios": "^1.6.0"
+  }
+}
